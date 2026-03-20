@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes App</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'CSS/base.css' %}">
+</head>
+
+<body id="body" class="bg-gradient-to-br from-gray-100 to-gray-300 min-h-screen transition-all duration-300">
+
+<!-- 🔥 Navbar -->
+<nav class="glass-navbar flex justify-between items-center px-6 py-4 shadow-lg">
+
+    <a href="{% url 'note_list' %}" class="logo">
+        📝 NotesApp
+    </a>
+
+    <div class="flex items-center gap-3">
+
+        <!-- 🌙 Dark Mode Toggle -->
+        <button id="darkToggle" class="toggle-btn">
+            🌙
+        </button>
+
+        <a href="{% url 'note_create' %}" class="btn-primary">
+            + Add Note
+        </a>
+
+    </div>
+
+</nav>
+
+<!-- Content -->
+<div class="main-container" id="mainContainer">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- 🌙 DARK MODE SCRIPT -->
+<script>
+const toggleBtn = document.getElementById("darkToggle");
+const body = document.getElementById("body");
+const container = document.getElementById("mainContainer");
+
+// Load saved mode
+if (localStorage.getItem("darkMode") === "enabled") {
+    enableDarkMode();
+}
+
+toggleBtn.addEventListener("click", () => {
+    if (body.classList.contains("dark")) {
+        disableDarkMode();
+    } else {
+        enableDarkMode();
+    }
+});
+
+function enableDarkMode() {
+    body.classList.add("dark");
+    localStorage.setItem("darkMode", "enabled");
+    toggleBtn.innerText = "☀";
+}
+
+function disableDarkMode() {
+    body.classList.remove("dark");
+    localStorage.setItem("darkMode", "disabled");
+    toggleBtn.innerText = "🌙";
+}
+</script>
+
+</body>
+</html>

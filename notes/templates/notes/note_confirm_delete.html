@@ -1,0 +1,39 @@
+{% extends 'notes/base.html' %}
+
+{% block content %}
+
+<!-- 🔥 DELETE CONTAINER -->
+<div class="delete-container">
+
+    <div class="delete-card">
+
+        <h2 class="delete-title">⚠ Delete Note</h2>
+
+        <p class="delete-text">
+            Are you sure you want to delete this note?
+        </p>
+
+        <!-- Note Preview -->
+        <div class="delete-preview">
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.content }}</p>
+        </div>
+
+        <!-- Actions -->
+        <form method="POST" class="delete-actions">
+            {% csrf_token %}
+
+            <button type="submit" class="btn-delete">
+                🗑 Yes, Delete
+            </button>
+
+            <a href="{% url 'note_list' %}" class="btn-cancel">
+                Cancel
+            </a>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

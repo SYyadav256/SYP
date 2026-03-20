@@ -1,0 +1,54 @@
+{% extends 'notes/base.html' %}
+
+{% block content %}
+
+<!-- 🔥 FORM CONTAINER -->
+<div class="form-container">
+
+    <h2 class="form-title">
+        {% if note %}✏ Edit Note{% else %}📝 Create Note{% endif %}
+    </h2>
+
+    <form method="POST" class="form-box">
+        {% csrf_token %}
+
+        <!-- Title -->
+        <div class="form-group">
+            <label>Title</label>
+            <input 
+                type="text" 
+                name="title" 
+                value="{{ note.title|default:'' }}" 
+                required
+                class="form-input"
+                placeholder="Enter note title..."
+            >
+        </div>
+
+        <!-- Content -->
+        <div class="form-group">
+            <label>Content</label>
+            <textarea 
+                name="content" 
+                rows="5" 
+                required
+                class="form-input"
+                placeholder="Write your note..."
+            >{{ note.content|default:'' }}</textarea>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">
+                💾 Save Note
+            </button>
+
+            <a href="{% url 'note_list' %}" class="btn-cancel">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,367 @@
+/* 🌟 GENERAL */
+body {
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* 🌟 GLASS NAVBAR */
+.glass-navbar {
+    background: rgba(30, 41, 59, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* 🌟 LOGO */
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+/* 🌟 MAIN CONTAINER */
+.main-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* 🌟 BUTTON */
+.btn-primary {
+    background: linear-gradient(45deg, #22c55e, #16a34a);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(34,197,94,0.4);
+}
+
+/* 🌟 CARD */
+.card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* Hover animation */
+.card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* 🌟 TEXT */
+.card h3 {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.card p {
+    color: #555;
+    margin-top: 5px;
+}
+
+/* 🌟 ACTION BUTTONS */
+.btn-edit {
+    background: orange;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.btn-edit:hover {
+    background: darkorange;
+}
+
+.btn-delete {
+    background: red;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.btn-delete:hover {
+    background: darkred;
+}
+
+/* 🌟 SEARCH INPUT */
+#searchInput {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+#searchInput:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 8px rgba(34,197,94,0.4);
+}
+
+/* 🌟 FADE ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 🔍 SEARCH BAR */
+.search-bar {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-bar:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 10px rgba(34,197,94,0.4);
+}
+
+/* 📦 GRID */
+.notes-grid {
+    display: grid;
+    gap: 15px;
+}
+
+/* ✨ FADE ANIMATION */
+.animate-fade {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 🧾 FORM CONTAINER */
+.form-container {
+    max-width: 600px;
+    margin: auto;
+    animation: fadeIn 0.6s ease;
+}
+
+/* 🏷 TITLE */
+.form-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 📦 FORM BOX */
+.form-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* 🧩 GROUP */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* 🏷 LABEL */
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+/* 🧾 INPUT */
+.form-input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+.form-input:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 8px rgba(34,197,94,0.3);
+    outline: none;
+}
+
+/* 🎯 ACTIONS */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* ❌ CANCEL BUTTON */
+.btn-cancel {
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: #ccc;
+    color: black;
+    transition: 0.3s;
+}
+
+.btn-cancel:hover {
+    background: #999;
+}
+
+/* ⚠ DELETE PAGE */
+.delete-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px;
+
+    animation: fadeIn 0.5s ease;
+}
+
+/* 📦 CARD */
+.delete-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+/* 🏷 TITLE */
+.delete-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #dc2626;
+    margin-bottom: 10px;
+}
+
+/* 🧾 TEXT */
+.delete-text {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* 🔍 PREVIEW */
+.delete-preview {
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.delete-preview h3 {
+    font-weight: bold;
+}
+
+.delete-preview p {
+    color: #555;
+    margin-top: 5px;
+}
+
+/* 🎯 ACTIONS */
+.delete-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* ❌ DELETE BUTTON */
+.btn-delete {
+    background: #dc2626;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+    transform: scale(1.05);
+}
+
+/* 🌙 DARK MODE GLOBAL */
+body.dark {
+    background: linear-gradient(to bottom right, #111827, #1f2937);
+    color: #f3f4f6;
+}
+
+/* 🌙 CONTAINER */
+body.dark .main-container {
+    background: rgba(31, 41, 55, 0.8);
+    color: white;
+}
+
+/* 🌙 NAVBAR */
+body.dark .glass-navbar {
+    background: rgba(17, 24, 39, 0.9);
+}
+
+/* 🌙 CARD */
+body.dark .card {
+    background: #1f2937;
+    color: white;
+}
+
+/* 🌙 FORM */
+body.dark .form-box {
+    background: #1f2937;
+    color: white;
+}
+
+/* 🌙 INPUT */
+body.dark .form-input,
+body.dark .search-bar {
+    background: #111827;
+    color: white;
+    border: 1px solid #374151;
+}
+
+/* 🌙 DELETE PAGE */
+body.dark .delete-card {
+    background: #1f2937;
+    color: white;
+}
+
+/* 🌙 BUTTON TOGGLE */
+.toggle-btn {
+    background: #374151;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.toggle-btn:hover {
+    background: #4b5563;
+}
