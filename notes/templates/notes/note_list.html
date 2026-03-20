@@ -27,14 +27,25 @@
 
 {% for note in notes %}
     <div class="card animate-fade">
+
+        <!-- Title -->
         <h3>
             {{ note.title|highlight:query|safe }}
         </h3>
 
+        <!-- Content -->
         <p>
             {{ note.content|highlight:query|safe }}
         </p>
 
+        <!-- 🖼 IMAGE -->
+        {% if note.image %}
+            <div class="img-wrapper">
+                <img src="{{ note.image.url }}" class="note-img">
+            </div>
+        {% endif %}
+
+        <!-- Buttons -->
         <div class="mt-4 flex gap-2">
             <a href="{% url 'note_update' note.id %}" class="btn-edit">
                 ✏ Edit
@@ -44,7 +55,9 @@
                 🗑 Delete
             </a>
         </div>
+
     </div>
+
 {% empty %}
     <div class="text-center text-gray-500 mt-10">
         <p class="text-lg">😕 No notes found</p>
@@ -60,19 +73,27 @@ const resultsDiv = document.getElementById("results");
 
 let timeout = null;
 
-// highlight
+// 🔍 Highlight
 function highlight(text, query) {
     if (!query) return text;
     const regex = new RegExp(`(${query})`, "gi");
     return text.replace(regex, "<mark class='bg-yellow-300 px-1 rounded'>$1</mark>");
 }
 
-// animation wrapper
+// 🧱 Create Card (WITH IMAGE FIXED)
 function createCard(note, query) {
     return `
         <div class="card animate-fade">
             <h3>${highlight(note.title, query)}</h3>
             <p>${highlight(note.content, query)}</p>
+
+            ${
+                note.image 
+                ? `<div class="img-wrapper">
+                        <img src="/media/${note.image}" class="note-img">
+                   </div>` 
+                : ""
+            }
 
             <div class="mt-4 flex gap-2">
                 <a href="/update/${note.id}/" class="btn-edit">✏ Edit</a>
@@ -111,7 +132,7 @@ input.addEventListener("keyup", function() {
                 data.forEach((note, index) => {
                     setTimeout(() => {
                         resultsDiv.innerHTML += createCard(note, query);
-                    }, index * 100); // stagger animation
+                    }, index * 100);
                 });
             });
 

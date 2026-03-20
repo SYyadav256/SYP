@@ -25,8 +25,13 @@ def note_create(request):
     if request.method == "POST":
         title = request.POST.get('title')
         content = request.POST.get('content')
+        image = request.FILES.get('image')  # 👈 NEW
 
-        Note.objects.create(title=title, content=content)
+        Note.objects.create(
+            title=title,
+            content=content,
+            image=image
+        )
         return redirect('note_list')
 
     return render(request, 'notes/note_form.html')
@@ -39,11 +44,14 @@ def note_update(request, id):
     if request.method == "POST":
         note.title = request.POST.get('title')
         note.content = request.POST.get('content')
+
+        if request.FILES.get('image'):
+            note.image = request.FILES.get('image')  # 👈 UPDATE IMAGE
+
         note.save()
         return redirect('note_list')
 
     return render(request, 'notes/note_form.html', {'note': note})
-
 
 # DELETE
 def note_delete(request, id):
@@ -65,7 +73,7 @@ def note_search(request):
     if query:
         notes = Note.objects.filter(
             Q(title__icontains=query) | Q(content__icontains=query)
-        ).values('id', 'title', 'content')[:10]
+        ).values('id', 'title', 'content', 'image')  # 👈 IMPORTANT
     else:
         notes = []
 
